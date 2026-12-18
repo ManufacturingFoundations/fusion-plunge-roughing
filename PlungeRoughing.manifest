@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "c4e8a1d2-7b36-4e59-9f10-6a2d8c5e1b47",
+  "author": "Yutaka Higuchi (Manufacturing Foundations)",
+  "description": {
+    "": "Converts existing 2D/3D toolpaths into plunge-roughing Trace operations"
+  },
+  "version": "0.1.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
