@@ -1952,9 +1952,30 @@ def make_model_hit(design, setup, units):
         if gap is None or gap > far_cm:
             return False
         stats['near'] += 1
+        # 始点は加工面に接する。その接触だけでは干渉にしない。
+        # 後退方向へ、床から 0.02 mm 浮くか線分の 2% の長い方だけ進めた点から終点を測る。
+        # 捨てるのは線分の 20% まで。壁や島に入る残りは残す。
+        span = math.hypot(lateral, vertical)
+        if span < 1.0e-6:
+            return False
+        sin_theta = vertical / span
+        if sin_theta > 1.0e-6:
+            along = 0.02 / sin_theta
+        else:
+            along = span * 0.02
+        if along < span * 0.02:
+            along = span * 0.02
+        if along > span * 0.20:
+            along = span * 0.20
+        frac = along / span
+        moved = xform(
+            x + lateral * ux * frac,
+            y + lateral * uy * frac,
+            z + vertical * frac,
+        )
         end = xform(x + lateral * ux, y + lateral * uy, z + vertical)
         line = create_line(
-            create_point(start[0], start[1], start[2]),
+            create_point(moved[0], moved[1], moved[2]),
             create_point(end[0], end[1], end[2]),
         )
         line_gap = gap_of(line)

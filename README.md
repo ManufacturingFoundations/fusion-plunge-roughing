@@ -59,6 +59,14 @@ To edit later: select the plunge Trace and use **Edit plunge** (or the marking m
 - To change the forward step, retract, predrill, or any other saved setting after conversion, use **Edit plunge**. Do not delete the plunge operation and build a replacement by hand.
 - If you do delete a plunge operation manually, also delete the `Plunge_...` sketches left in the **Design** workspace. Sketches left behind make the document slow to open.
 
+## Feedrates
+
+- **Plunge feedrate** is taken from the source operation's Plunge feedrate (`tool_feedPlunge`).
+- **Angled retract feedrate** starts at `1000 mm/min`. It is stored as the new operation's Cutting feedrate.
+- **Retract / lift feedrate** starts at `10000 mm/min`. A Trace cannot raise Z with G0, so this value is stored as the Lead-out feedrate.
+- To change them, right-click the plunge operation and open Fusion's **Edit**. Set each feedrate on the **Tool** tab. Running the add-in's **Edit plunge** again restores the angled retract to `1000 mm/min` and the lift to `10000 mm/min`.
+- After conversion the source operation is suppressed, so a feedrate change in the tool library does not update it. To change the source feedrate, edit that operation directly, or unsuppress it and update it.
+
 ## Video tutorial
 
 *(YouTube URL will be added here.)*

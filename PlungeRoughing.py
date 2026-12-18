@@ -18,7 +18,7 @@ if _ADDIN_DIR not in sys.path:
 import i18n
 import plunge_path
 
-ADDIN_VERSION = '0.1.0'
+ADDIN_VERSION = '0.1.1'
 
 # 開発用の表示言語。None のときは Fusion の表示言語。8言語以外は英語。
 # 'ja' 'en' 'de' 'it' 'zh-CN' 'zh-TW' 'ru' 'ko'
